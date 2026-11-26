@@ -1,4 +1,4 @@
-module github.com/sudiptadeb/deskrig
+module github.com/debkosh/deskrig
 
 go 1.25
 

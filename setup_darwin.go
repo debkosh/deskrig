@@ -163,6 +163,6 @@ func setup(args []string) {
 
 func update() {
 	cmd := commandWithOutput("/bin/sh", "-c",
-		"curl -fsSL https://raw.githubusercontent.com/sudiptadeb/deskrig/main/install.sh | DESKRIG_NO_SETUP=1 sh")
+		"curl -fsSL https://raw.githubusercontent.com/debkosh/deskrig/main/install.sh | DESKRIG_NO_SETUP=1 sh")
 	finish(exitCode(cmd.Run()))
 }
