@@ -23,8 +23,8 @@
   "author": "Sudipta Deb",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sudiptadeb/deskrig.git",
+    "url": "git+https://github.com/debkosh/deskrig.git",
     "directory": "npm"
   },
-  "homepage": "https://github.com/sudiptadeb/deskrig"
+  "homepage": "https://github.com/debkosh/deskrig"
 }

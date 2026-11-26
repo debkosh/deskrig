@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install deskrig from a GitHub release, then run its first setup.
 #
-#   curl -fsSL https://raw.githubusercontent.com/sudiptadeb/deskrig/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/debkosh/deskrig/main/install.sh | sh
 #
 # DESKRIG_VERSION=v0.1.0 pins a release (default: the latest). DESKRIG_NO_SETUP=1 skips the
 # setup, as `deskrig update` does.
@@ -10,7 +10,7 @@
 # path, and an update replaces the file there, so they stay.
 set -eu
 
-REPO=sudiptadeb/deskrig
+REPO=debkosh/deskrig
 VERSION=${DESKRIG_VERSION:-latest}
 
 say() { printf 'deskrig: %s\n' "$*" >&2; }

@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const repo = 'sudiptadeb/deskrig';
+const repo = 'debkosh/deskrig';
 const platforms = ['darwin/amd64', 'darwin/arm64'];
 const assetName = (os, arch, v) => `deskrig-${os}-${arch}`;
 

@@ -5,7 +5,7 @@ where a step says to ask.
 
 1. Install the binary, without the interactive setup:
 
-       curl -fsSL https://raw.githubusercontent.com/sudiptadeb/deskrig/main/install.sh | DESKRIG_NO_SETUP=1 sh
+       curl -fsSL https://raw.githubusercontent.com/debkosh/deskrig/main/install.sh | DESKRIG_NO_SETUP=1 sh
 
    It goes to `~/.local/bin/deskrig`. If the installer says that folder isn't on PATH, call
    `~/.local/bin/deskrig` by its full path.

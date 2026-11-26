@@ -17,13 +17,13 @@ A target kind exists on a machine that can run it; VMs need a Mac with Apple sil
 
 ## Install
 
-    curl -fsSL https://raw.githubusercontent.com/sudiptadeb/deskrig/main/install.sh | sh
+    curl -fsSL https://raw.githubusercontent.com/debkosh/deskrig/main/install.sh | sh
 
 Or with npm: `npx deskrig setup`, which installs it to the same place.
 
 Or ask your agent:
 
-> Install deskrig: follow https://raw.githubusercontent.com/sudiptadeb/deskrig/main/docs/agent-install.md
+> Install deskrig: follow https://raw.githubusercontent.com/debkosh/deskrig/main/docs/agent-install.md
 
 The binary goes to `~/.local/bin/deskrig`, always: macOS ties deskrig's permissions to that
 path, and `deskrig update` replaces the file there. Then the installer runs the first setup.
