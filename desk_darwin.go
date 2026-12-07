@@ -453,7 +453,6 @@ func inputLoop() {
 	}
 }
 
-// Keeps one window's latest frame in a file until the window's process ends or the time is up.
 // Whether pid's window is on the current desktop, and whether another app's window is over it.
 // A VM's window draws nothing while covered or away, so its frames go stale.
 func windowPlace(pid int) (onScreen, covered bool) {
