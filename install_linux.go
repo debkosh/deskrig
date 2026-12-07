@@ -52,8 +52,8 @@ func flatpakAppID(path string) (id, runtime string, err error) {
 	if id == "" {
 		return "", "", fmt.Errorf("%s names no app", filepath.Base(path))
 	}
-	if kind := "\nruntime="; !strings.HasSuffix(path, ".flatpakref") {
-		runtime = line(kind)
+	if !strings.HasSuffix(path, ".flatpakref") {
+		runtime = line("\nruntime=")
 	}
 	return id, runtime, nil
 }
