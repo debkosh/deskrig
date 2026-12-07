@@ -187,13 +187,13 @@ func shot(out, which string) {
 	}
 	if out == "-" {
 		os.Stdout.Write(png)
-	} else if err := os.WriteFile(out, png, 0o644); err != nil {
+		return
+	}
+	if err := os.WriteFile(out, png, 0o644); err != nil {
 		fail(1, "can't write %s: %v", out, err)
 	}
-	if out != "-" {
-		w, h := pngSize(png)
-		fmt.Printf("saved %s %d x %d\n", out, w, h)
-	}
+	w, h := pngSize(png)
+	fmt.Printf("saved %s %d x %d\n", out, w, h)
 }
 
 // In the capture server: one window, or the whole display, as PNG.
