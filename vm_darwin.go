@@ -118,6 +118,15 @@ type vmState struct {
 
 func (s vmState) linux() bool { return s.OS == "linux" }
 
+// Takes the display size from the "main display: W x H points" line of the guest's status.
+func (s *vmState) readDisplay(status string) {
+	for _, line := range strings.Split(status, "\n") {
+		if rest, ok := strings.CutPrefix(line, "main display: "); ok {
+			fmt.Sscanf(rest, "%g x %g", &s.PointsWide, &s.PointsHigh)
+		}
+	}
+}
+
 // The guest's OS, as Tart has it: darwin or linux.
 func (t Target) guestOS() string {
 	out, _ := t.tartRun(time.Minute, "get", t.VM, "--format", "json")
@@ -349,11 +358,7 @@ func vmStart(t Target) {
 	if code != 0 {
 		fail(1, "deskrig doesn't run in the VM: %s", out)
 	}
-	for _, line := range strings.Split(out, "\n") {
-		if rest, ok := strings.CutPrefix(line, "main display: "); ok {
-			fmt.Sscanf(rest, "%g x %g", &s.PointsWide, &s.PointsHigh)
-		}
-	}
+	s.readDisplay(out)
 	s.OS = "darwin"
 	t.saveState(s)
 	// Clicking the wallpaper would hide every window (Show Desktop).
@@ -441,11 +446,7 @@ func (t Target) readyLinux(desktop bool) vmState {
 		fail(2, "deskrig in the VM doesn't see a ready desktop after 3 minutes (`deskrig vm create %s --desktop ...` sets it up):\n%s",
 			t.Name, strings.TrimSpace(out))
 	}
-	for _, line := range strings.Split(out, "\n") {
-		if rest, ok := strings.CutPrefix(line, "main display: "); ok {
-			fmt.Sscanf(rest, "%g x %g", &s.PointsWide, &s.PointsHigh)
-		}
-	}
+	s.readDisplay(out)
 	t.saveState(s)
 	t.tartRun(time.Minute, "exec", t.VM, shareLinuxDeskrig(t), "--target", "local", "dismiss-notifications")
 	release, _ := t.tartRun(time.Minute, "exec", t.VM, "/bin/sh", "-c", ". /etc/os-release; echo $PRETTY_NAME")
