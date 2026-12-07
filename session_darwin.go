@@ -116,7 +116,7 @@ func relayToSession(args []string, limit time.Duration, stdin bool) {
 			f.Close()
 		}()
 	}
-	launchctl("bootout", domain+"/"+label)
+	stopJob(label)
 	bootstrap(jobPlist(label, append([]string{selfPath}, args...), out, errPath, env))
 
 	outFile, _ := os.Open(out)
@@ -126,7 +126,7 @@ func relayToSession(args []string, limit time.Duration, stdin bool) {
 		io.Copy(os.Stderr, errFile)
 	}
 	cleanUp := func() {
-		launchctl("bootout", domain+"/"+label)
+		stopJob(label)
 		os.RemoveAll(work)
 	}
 	// Ctrl-C here stops the job there.
@@ -172,7 +172,7 @@ func relayToSession(args []string, limit time.Duration, stdin bool) {
 // Starts a long-running job in the desktop session under this label, replacing one already
 // there. It isn't waited for.
 func startJob(label string, program []string, log string, deskrigInSession bool) {
-	launchctl("bootout", domain+"/"+label)
+	stopJob(label)
 	env := map[string]string{}
 	if deskrigInSession {
 		env[inSessionKey] = "1"
