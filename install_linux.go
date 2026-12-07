@@ -5,7 +5,6 @@ package main
 // running would keep the old version, so it is quit, and deskrig waits until it has gone.
 
 import (
-	"bufio"
 	"fmt"
 	"io"
 	"os"
@@ -13,12 +12,6 @@ import (
 	"strings"
 	"time"
 )
-
-func newLineScanner(f *os.File) *bufio.Scanner {
-	s := bufio.NewScanner(f)
-	s.Buffer(make([]byte, 1<<20), 1<<20)
-	return s
-}
 
 // The app a bundle or .flatpakref installs, and for a bundle the runtime it needs. A bundle's
 // header carries the app's metadata file as text: "[Application]", "name=<id>",

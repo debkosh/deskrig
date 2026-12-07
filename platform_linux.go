@@ -6,6 +6,7 @@ package main
 // script runs on every target.
 
 import (
+	"bufio"
 	"bytes"
 	"fmt"
 	"io/fs"
@@ -113,7 +114,8 @@ func localDo(verb string, args []string) {
 		done.Stop()
 		c := connectInput(d)
 		fmt.Println("ready")
-		in := newLineScanner(os.Stdin)
+		in := bufio.NewScanner(os.Stdin)
+		in.Buffer(make([]byte, 1<<20), 1<<20)
 		for in.Scan() {
 			if strings.TrimSpace(in.Text()) == "" {
 				continue
