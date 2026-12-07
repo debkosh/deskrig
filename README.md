@@ -1,4 +1,9 @@
-# deskrig
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lockup-dark.svg">
+    <img src="docs/brand/lockup.svg" alt="deskrig" height="56">
+  </picture>
+</h1>
 
 One testing interface for agents: the commands an agent needs to test an app the way a person
 would (screenshots of one window, real clicks, keys and trackpad scrolls, a live stream of
