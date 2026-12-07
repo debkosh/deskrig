@@ -22,6 +22,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf16"
 	"unsafe"
 )
 
@@ -401,19 +402,11 @@ func typeText(text string) error {
 			}
 			continue
 		}
-		for _, u := range utf16(c) {
+		for _, u := range utf16.Encode([]rune{c}) {
 			post(0, 0, int(u))
 		}
 	}
 	return nil
-}
-
-func utf16(r rune) []uint16 {
-	if r < 0x10000 {
-		return []uint16{uint16(r)}
-	}
-	r -= 0x10000
-	return []uint16{uint16(0xd800 + (r >> 10)), uint16(0xdc00 + (r & 0x3ff))}
 }
 
 func startInput() {
