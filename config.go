@@ -104,12 +104,17 @@ func chosenTarget(flag string) Target {
 		name = os.Getenv("DESKRIG_TARGET")
 	}
 	if name == "" {
-		name = c.Default
-	}
-	if name == "" {
-		name = "local"
+		name = c.defaultName()
 	}
 	return lookupTarget(c, name)
+}
+
+// The default target's name: local unless the config names another.
+func (c Config) defaultName() string {
+	if c.Default != "" {
+		return c.Default
+	}
+	return "local"
 }
 
 func targetNames(c Config) []string {

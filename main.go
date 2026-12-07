@@ -153,10 +153,7 @@ func main() {
 
 func listTargets() {
 	c := loadConfig()
-	def := c.Default
-	if def == "" {
-		def = "local"
-	}
+	def := c.defaultName()
 	for _, name := range targetNames(c) {
 		t := lookupTarget(c, name)
 		mark := " "
