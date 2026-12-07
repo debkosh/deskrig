@@ -5,15 +5,13 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const repo = 'debkosh/deskrig';
 const platforms = ['darwin/amd64', 'darwin/arm64'];
-const assetName = (os, arch, v) => `deskrig-${os}-${arch}`;
 
 const version = process.argv[2]?.replace(/^v/, '');
 if (!version) throw new Error('usage: node pin.mjs <version>');
 
 const assets = {};
 for (const p of platforms) {
-  const [os, arch] = p.split('/');
-  const url = `https://github.com/${repo}/releases/download/v${version}/${assetName(os, arch, version)}`;
+  const url = `https://github.com/${repo}/releases/download/v${version}/deskrig-${p.replace('/', '-')}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   const sha256 = createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex');
