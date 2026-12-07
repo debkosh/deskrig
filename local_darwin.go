@@ -74,11 +74,9 @@ func localInstall(args []string) {
 	if err != nil {
 		fail(1, "%v", err)
 	}
-	defer os.RemoveAll(dir)
 	dmg := dir + "/app.dmg"
 	fetchFile(args[0], dmg)
-	cmd := commandWithOutput("/bin/bash", "-c", installScript, "install", dmg)
-	err = cmd.Run()
+	err = commandWithOutput("/bin/bash", "-c", installScript, "install", dmg).Run()
 	os.RemoveAll(dir)
 	finish(exitCode(err))
 }
