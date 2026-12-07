@@ -117,12 +117,12 @@ func (c Config) defaultName() string {
 	return "local"
 }
 
+// local, then the config's targets by name.
 func targetNames(c Config) []string {
-	names := []string{"local"}
-	var rest []string
+	var names []string
 	for n := range c.Targets {
-		rest = append(rest, n)
+		names = append(names, n)
 	}
-	sort.Strings(rest)
-	return append(names, rest...)
+	sort.Strings(names)
+	return append([]string{"local"}, names...)
 }
