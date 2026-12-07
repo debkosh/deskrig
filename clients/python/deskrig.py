@@ -129,7 +129,7 @@ class Target:
     def type(self, text): self._send(f"type {text}")
 
     def shot(self, path, app=None):
-        self.run("shot", path, *([str(app)] if app else []), capture_output=True)
+        self.run("shot", path, *_app(app), capture_output=True)
         return path
 
     def windows(self):
@@ -146,13 +146,12 @@ class Target:
         return self.run("run", "--", *cmd, **kw)
 
     def frames(self, app=None):
-        info = json.loads(self.run("frames", *([str(app)] if app else []), capture_output=True, text=True).stdout)
+        info = json.loads(self.run("frames", *_app(app), capture_output=True, text=True).stdout)
         return Frames(info["file"], info["pointsWide"], info["pointsHigh"])
 
     def record(self, app=None):
         """Starts recording the screen (or app's window); returns the Recording."""
-        info = json.loads(self.run("record", "start", *([str(app)] if app else []),
-                                   capture_output=True, text=True).stdout)
+        info = json.loads(self.run("record", "start", *_app(app), capture_output=True, text=True).stdout)
         return Recording(self, info)
 
     def close(self):
@@ -160,6 +159,11 @@ class Target:
             self._input.stdin.close()
             self._input.wait()
             self._input = None
+
+
+def _app(app):
+    """The optional app argument of shot, frames and record."""
+    return [str(app)] if app else []
 
 
 def utc(text):
