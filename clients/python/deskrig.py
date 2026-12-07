@@ -107,6 +107,9 @@ class Target:
         kw.setdefault("check", True)
         return subprocess.run(self._cmd(*args), **kw)
 
+    def _json(self, *args):
+        return json.loads(self.run(*args, capture_output=True, text=True).stdout)
+
     def _send(self, line):
         if self._input is None:
             self._input = subprocess.Popen(self._cmd("input"), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -146,12 +149,12 @@ class Target:
         return self.run("run", "--", *cmd, **kw)
 
     def frames(self, app=None):
-        info = json.loads(self.run("frames", *_app(app), capture_output=True, text=True).stdout)
+        info = self._json("frames", *_app(app))
         return Frames(info["file"], info["pointsWide"], info["pointsHigh"])
 
     def record(self, app=None):
         """Starts recording the screen (or app's window); returns the Recording."""
-        info = json.loads(self.run("record", "start", *_app(app), capture_output=True, text=True).stdout)
+        info = self._json("record", "start", *_app(app))
         return Recording(self, info)
 
     def close(self):
@@ -199,4 +202,4 @@ class Recording:
 
     def stop(self):
         """Stops, and waits until every frame is written. Returns the number of frames."""
-        return json.loads(self.target.run("record", "stop", capture_output=True, text=True).stdout)["frames"]
+        return self.target._json("record", "stop")["frames"]
