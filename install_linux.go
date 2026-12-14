@@ -82,7 +82,6 @@ func linuxInstall(args []string) {
 	if err != nil {
 		fail(1, "%v", err)
 	}
-	defer os.RemoveAll(dir)
 	local := filepath.Join(dir, filepath.Base(from))
 	fetchFile(from, local)
 	app, runtime, err := flatpakAppID(local)

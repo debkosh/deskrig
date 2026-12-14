@@ -369,7 +369,6 @@ func inputServe() {
 	if err != nil {
 		fail(1, "input server: %v", err)
 	}
-	defer os.Remove(sock)
 	var mu sync.Mutex
 	last := time.Now()
 	go func() {
