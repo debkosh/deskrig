@@ -15,7 +15,6 @@
 
 static char *copy(NSString *s) { return strdup(s ? s.UTF8String : ""); }
 
-// ScreenCaptureKit needs a connection to the window server, which the shared application makes.
 // Waits for an answer from a system framework while running this thread's run loop: some
 // (ScreenCaptureKit among them) can answer on the main queue, and deskrig's main thread is the
 // one waiting, so blocking it outright can wait forever. Returns false on timeout (seconds; 0 is none).
@@ -33,6 +32,7 @@ void dr_run_loop(double seconds) {
     [[NSRunLoop currentRunLoop] runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:seconds]];
 }
 
+// ScreenCaptureKit needs a connection to the window server, which the shared application makes.
 void dr_init_app(void) { [NSApplication sharedApplication]; }
 
 bool dr_accessibility(bool prompt) {
