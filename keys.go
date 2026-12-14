@@ -7,6 +7,7 @@ package main
 // codes are in keycodes_<platform>.go.
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 	"unicode"
@@ -63,6 +64,23 @@ func keyCode(name string) (int, bool) {
 		return n, true
 	}
 	return 0, false
+}
+
+// A combination as `key` sends it on every platform: its modifiers and its key's code, which
+// is -1 for a modifier alone.
+func comboKey(combo string) (mods []string, code int, err error) {
+	mods, name := parseCombo(combo)
+	code = -1
+	if name != "" {
+		c, ok := keyCode(name)
+		if !ok {
+			return nil, 0, fmt.Errorf("unknown key %q", name)
+		}
+		code = c
+	} else if len(mods) == 0 {
+		return nil, 0, fmt.Errorf("no key in %q", combo)
+	}
+	return mods, code, nil
 }
 
 // The US key that types a character, and whether it needs Shift.

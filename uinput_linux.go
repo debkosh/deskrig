@@ -316,16 +316,9 @@ func holdingKeys(mods []string, press func()) {
 }
 
 func key(combo string) error {
-	mods, name := parseCombo(combo)
-	code := -1
-	if name != "" {
-		c, ok := keyCode(name)
-		if !ok {
-			return fmt.Errorf("unknown key %q", name)
-		}
-		code = c
-	} else if len(mods) == 0 {
-		return fmt.Errorf("no key in %q", combo)
+	mods, code, err := comboKey(combo)
+	if err != nil {
+		return err
 	}
 	holdingKeys(mods, func() {
 		if code >= 0 {

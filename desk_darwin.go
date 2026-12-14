@@ -334,16 +334,9 @@ func scroll(x, y, dy float64, steps int, hold time.Duration) {
 // A combination such as cmd+t, sent with the modifiers as flags; a modifier alone (`key ctrl`)
 // is a real press and release.
 func key(combo string) error {
-	mods, name := parseCombo(combo)
-	code := -1
-	if name != "" {
-		c, ok := keyCode(name)
-		if !ok {
-			return fmt.Errorf("unknown key %q", name)
-		}
-		code = c
-	} else if len(mods) == 0 {
-		return fmt.Errorf("no key in %q", combo)
+	mods, code, err := comboKey(combo)
+	if err != nil {
+		return err
 	}
 	holding(mods, func(flags uint64) {
 		if code < 0 {
