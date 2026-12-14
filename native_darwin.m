@@ -338,7 +338,7 @@ void dr_scroll(double x, double y, int delta, int phase, int momentum) {
     CFRelease(e);
 }
 
-// The frame file, written as frames.go describes.
+// The frame file, written as frames_darwin.go describes.
 @interface Watcher : NSObject <SCStreamOutput, SCStreamDelegate>
 @property(copy) NSString *path;
 @property(strong) SCStream *stream;

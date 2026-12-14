@@ -25,7 +25,7 @@ void dr_main_display(double *width, double *height);
 // On-screen windows, front to back, one per line: owner, pid, layer, x, y, w, h, title.
 char *dr_windows(bool all);
 
-// A PNG of one app's largest window (by name, or pid when pid > 0), or the whole display when
+// A PNG of one app's frontmost window (by name, or pid when pid > 0), or the whole display when
 // both are empty. Returns NULL with *err set on failure.
 void *dr_shot(const char *app, int pid, long *size, char **err);
 
@@ -43,9 +43,9 @@ void dr_key(int code, uint64_t flags, bool down, int unicode);
 void dr_modifier(int code, uint64_t flags);
 void dr_scroll(double x, double y, int delta, int phase, int momentum);
 
-// Keeps the latest frame of one window in a mapped file (frames.go has the format). When
+// Keeps the latest frame of one window in a mapped file (frames_darwin.go has the format). When
 // screen_ratio > 0 only the bottom of the window, width x width*screen_ratio, is kept: a VM's
-// screen under its title bar. Returns 0, or -1 with *err set.
+// screen under its title bar. Returns the watch's id, or -1 with *err set.
 int dr_watch(int id, int pid, const char *path, double screen_ratio, double *points_wide, double *points_high, char **err);
 void dr_unwatch(int id);
 void dr_watch_hidden(int id, int hidden);
