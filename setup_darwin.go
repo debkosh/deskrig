@@ -51,9 +51,12 @@ func granted(p permission) bool {
 	return code == 0
 }
 
+// How long setup waits for a permission to be switched on before it moves to the next.
+const permissionWait = 10 * time.Minute
+
 // One permission at a time, so macOS's prompts don't pile up: ask, open its page, wait until
 // it's on. The ones macOS can't report wait for Enter at a terminal, else move on.
-func setupPermissions(wait time.Duration) {
+func setupPermissions() {
 	if selfPath != installedPath {
 		say("this copy is at %s, not %s. macOS ties permissions to the path, so they're granted to this copy only.",
 			selfPath, installedPath)
@@ -87,14 +90,14 @@ func setupPermissions(wait time.Duration) {
 		on := false
 		switch {
 		case p.check != nil:
-			for end := time.Now().Add(wait); time.Now().Before(end) && !on; {
+			for end := time.Now().Add(permissionWait); time.Now().Before(end) && !on; {
 				time.Sleep(2 * time.Second)
 				on = granted(p)
 			}
 			if on {
 				fmt.Printf("%s: on\n", step)
 			} else {
-				fmt.Printf("%s: still off after %v, moving on\n", step, wait)
+				fmt.Printf("%s: still off after %v, moving on\n", step, permissionWait)
 				missing = append(missing, p.name)
 			}
 		case tty != nil:
@@ -128,7 +131,7 @@ func has(args []string, flag string) bool {
 
 func setup(args []string) {
 	fmt.Printf("deskrig %s, %s\n", version, selfPath)
-	setupPermissions(10 * time.Minute)
+	setupPermissions()
 	answer := ""
 	switch {
 	case has(args, "--skill"):

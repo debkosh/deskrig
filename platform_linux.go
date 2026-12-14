@@ -256,9 +256,9 @@ func linuxRaise(d desktop, which string) {
 	}
 }
 
-func setup(args []string)            { linuxSetup(args) }
-func setupPermissions(time.Duration) { linuxSetup(nil) }
-func setupVM()                       { fail(2, "VM targets need a Mac") }
+func setup(args []string) { linuxSetup(args) }
+func setupPermissions()   { linuxSetup(nil) }
+func setupVM()            { fail(2, "VM targets need a Mac") }
 
 func update() {
 	fail(2, "on Linux, deskrig comes with the Mac's deskrig, which puts it in each Linux VM")

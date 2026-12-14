@@ -101,7 +101,7 @@ func main() {
 	case "setup":
 		switch {
 		case len(rest) > 0 && rest[0] == "permissions":
-			setupPermissions(10 * 60e9)
+			setupPermissions()
 		case len(rest) > 0 && rest[0] == "skill":
 			setupSkill()
 		case len(rest) > 0 && rest[0] == "vm":
