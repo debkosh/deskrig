@@ -1,11 +1,11 @@
 package main
 
-// The tart target: a macOS VM under Tart, for testing an app on a desktop of its own.
+// The tart target: a macOS or Linux VM under Tart, for testing an app on a desktop of its own.
 //
-// deskrig acts inside the guest: it puts a copy of itself in the VM's read-only shared folder
-// and runs it through Tart's guest agent (`tart exec`), whose children have the guest's Screen
-// Recording and Accessibility. Shots, windows and input are the guest's own, so input is exact
-// and a shot works even with the VM's window covered.
+// deskrig acts inside the guest: it puts a copy of itself (its Linux build, for a Linux guest)
+// in the VM's read-only shared folder and runs it through Tart's guest agent (`tart exec`),
+// whose children in a macOS guest have its Screen Recording and Accessibility. Shots, windows and
+// input are the guest's own, so input is exact and a shot works even with the VM's window covered.
 //
 // The VM runs in a window on this Mac's desktop. `deskrig frames` watches that window from
 // here, for a test that needs many frames a second; it is the one thing that needs this Mac's

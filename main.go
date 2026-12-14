@@ -1,6 +1,6 @@
 // deskrig: one testing interface for agents. The same commands see and drive a desktop
 // (screenshots, windows, real clicks, keys and scrolls, frames, installing an app) on whichever
-// target is chosen: this Mac's own desktop, or a macOS VM.
+// target is chosen: this Mac's own desktop, a macOS VM or a Linux VM.
 package main
 
 import (
