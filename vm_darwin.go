@@ -425,15 +425,15 @@ func (t Target) bootVM() string {
 
 // A Linux guest: mounts the Mac's shared folders, then waits for deskrig there to see the
 // logged-in desktop and its helper. Before the guest is set up, desktop is false.
-func (t Target) readyLinux(desktop bool) vmState {
+func (t Target) readyLinux(desktop bool) {
 	mount := "mountpoint -q " + linuxShare + " || { mkdir -p " + linuxShare + " && mount -t virtiofs com.apple.virtio-fs.automount " + linuxShare + "; }"
 	if out, code := t.tartRun(time.Minute, "exec", t.VM, "/usr/bin/sudo", "-n", "/bin/sh", "-c", mount); code != 0 {
 		fail(1, "can't mount the shared folders in the VM (deskrig needs sudo without a password there): %s", out)
 	}
-	s := vmState{OS: "linux"}
 	if !desktop {
-		return s
+		return
 	}
+	s := vmState{OS: "linux"}
 	var out string
 	for i := 0; i < 60; i++ {
 		out, _ = t.tartRun(time.Minute, "exec", t.VM, shareLinuxDeskrig(t), "--target", "local", "status")
@@ -457,7 +457,6 @@ func (t Target) readyLinux(desktop bool) vmState {
 		}
 	}
 	fmt.Printf("ready: %s, %s%s, %d x %d points\n", t.Name, strings.TrimSpace(release), desk, int(s.PointsWide), int(s.PointsHigh))
-	return s
 }
 
 // Tart runs as a job in the desktop session, since its window needs one.
