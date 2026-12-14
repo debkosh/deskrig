@@ -134,6 +134,19 @@ func pngSize(png []byte) (int, int) {
 	return be(png[16:20]), be(png[20:24])
 }
 
+// Where a shot's PNG goes, on every desktop: to the file, saying its size, or to stdout for "-".
+func writeShot(out string, png []byte) {
+	if out == "-" {
+		os.Stdout.Write(png)
+		return
+	}
+	if err := os.WriteFile(out, png, 0o644); err != nil {
+		fail(1, "can't write %s: %v", out, err)
+	}
+	w, h := pngSize(png)
+	fmt.Printf("saved %s %d x %d\n", out, w, h)
+}
+
 // One action, as a command's arguments or a line of `input`.
 func act(verb string, args []string) error {
 	n := make([]float64, 0, len(args))

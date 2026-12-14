@@ -216,15 +216,7 @@ func linuxShot(d desktop, out, which string) {
 	if err != nil {
 		fail(1, "%v", err)
 	}
-	if out == "-" {
-		os.Stdout.Write(png)
-		return
-	}
-	if err := os.WriteFile(out, png, 0o644); err != nil {
-		fail(1, "can't write %s: %v", out, err)
-	}
-	w, h := pngSize(png)
-	fmt.Printf("saved %s %d x %d\n", out, w, h)
+	writeShot(out, png)
 }
 
 func linuxRaise(d desktop, which string) {
