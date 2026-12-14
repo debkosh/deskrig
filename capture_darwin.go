@@ -35,13 +35,12 @@ var (
 )
 
 type captureRequest struct {
-	Op      string  `json:"op"`
-	Version string  `json:"version,omitempty"`
-	App     string  `json:"app,omitempty"`
-	Pid     int     `json:"pid,omitempty"`
-	File    string  `json:"file,omitempty"`
-	Ratio   float64 `json:"ratio,omitempty"`
-	Dir     string  `json:"dir,omitempty"`
+	Op    string  `json:"op"`
+	App   string  `json:"app,omitempty"`
+	Pid   int     `json:"pid,omitempty"`
+	File  string  `json:"file,omitempty"`
+	Ratio float64 `json:"ratio,omitempty"`
+	Dir   string  `json:"dir,omitempty"`
 }
 
 type captureAnswer struct {
