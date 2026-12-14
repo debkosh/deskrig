@@ -10,6 +10,7 @@ deskrig setup
 The first run downloads the deskrig release this package names from GitHub, checks it against the
 sha256 pinned in the package, and installs it to `~/.local/bin/deskrig`, where the
 [install script](https://github.com/debkosh/deskrig/blob/main/install.sh) puts it. From then on
-the binary there (or in `/usr/local/bin`) is the one that runs, and it keeps itself current.
+the binary there (or in `/usr/local/bin`) is the one that runs, and `deskrig update` installs the
+latest release.
 
 Everything else: https://github.com/debkosh/deskrig

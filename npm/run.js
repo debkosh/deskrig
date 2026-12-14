@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Runs deskrig. The first run downloads the release this package names into ~/.local/bin,
 // where install.sh puts it, checks it against the sha256 pinned in assets.json, and from then
-// on deskrig found there or in /usr/local/bin is the one that runs, keeping itself current.
+// on deskrig found there or in /usr/local/bin is the one that runs; deskrig update installs the
+// latest release.
 'use strict';
 const fs = require('fs');
 const os = require('os');
