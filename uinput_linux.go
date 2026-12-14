@@ -124,12 +124,10 @@ func (d *uinputDevice) close() {
 	syscall.Close(d.fd)
 }
 
-// The server's devices, and where its pointer is.
+// The server's devices, and the size of the screen its pointer moves on.
 var (
 	pointerDev, keyboardDev, touchpadDev *uinputDevice
 	screenW, screenH                     int
-	pointerX, pointerY                   float64
-	buttonHeld                           bool
 )
 
 func makeDevices(w, h int) error {
@@ -158,7 +156,6 @@ func makeDevices(w, h int) error {
 		return err
 	}
 	screenW, screenH = w, h
-	pointerX, pointerY = float64(w/2), float64(h/2)
 	// Until the compositor has taken the new devices, their events go nowhere.
 	time.Sleep(1500 * time.Millisecond)
 	if strings.Contains(os.Getenv("XDG_CURRENT_DESKTOP"), "KDE") {
@@ -186,7 +183,6 @@ func moveTo(x, y float64) {
 	pointerDev.emit(evAbs, absX, int32(math.Round(x)))
 	pointerDev.emit(evAbs, absY, int32(math.Round(y)))
 	pointerDev.sync()
-	pointerX, pointerY = x, y
 	pause(30 * time.Millisecond)
 }
 
@@ -197,7 +193,6 @@ func press(down bool) {
 	}
 	pointerDev.emit(evKey, btnLeft, v)
 	pointerDev.sync()
-	buttonHeld = down
 	pause(30 * time.Millisecond)
 }
 
