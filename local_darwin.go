@@ -28,8 +28,7 @@ func localDo(verb string, args []string) {
 	}
 	openSessionStdin()
 	if verb != "run" && verb != "input" && verb != "capture-serve" && verb != "request-permission" {
-		dropTimer := time.AfterFunc(time.Minute, func() { fail(1, "%s didn't finish in a minute", verb) })
-		defer dropTimer.Stop()
+		time.AfterFunc(time.Minute, func() { fail(1, "%s didn't finish in a minute", verb) })
 	}
 	switch verb {
 	case "status":

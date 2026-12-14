@@ -92,7 +92,6 @@ func localDo(verb string, args []string) {
 		fail(2, "%v", err)
 	}
 	done := time.AfterFunc(time.Minute, func() { fail(1, "%s didn't finish in a minute", verb) })
-	defer done.Stop()
 	switch verb {
 	case "windows":
 		printLinuxWindows(d, len(args) > 0 && args[0] == "--all")
