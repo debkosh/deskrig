@@ -1,6 +1,6 @@
 # deskrig
 
-One testing interface for agents: see and drive a desktop (this Mac, a macOS VM, more later) with the same commands
+One testing interface for agents: see and drive a desktop (this Mac, a macOS VM, a Linux VM, more later) with the same commands
 
 ```sh
 npm install -g deskrig      # or run it once: npx deskrig ...
