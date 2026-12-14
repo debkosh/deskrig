@@ -152,7 +152,6 @@ func lastLine(s string) string {
 
 type watch struct {
 	id, pid int
-	file    string
 	ratio   float64
 	hidden  bool
 }
@@ -300,7 +299,7 @@ func (s *captureServer) watch(req captureRequest) (captureAnswer, []byte) {
 	if id < 0 {
 		return captureAnswer{Error: goString(cerr)}, nil
 	}
-	s.watches[req.File] = &watch{id: int(id), pid: req.Pid, file: req.File, ratio: req.Ratio}
+	s.watches[req.File] = &watch{id: int(id), pid: req.Pid, ratio: req.Ratio}
 	return captureAnswer{Wide: float64(wide), High: float64(high)}, nil
 }
 
