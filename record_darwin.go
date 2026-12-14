@@ -13,7 +13,7 @@ package main
 //	<time>.png   the frames, named by that time: 20261112T164505.123456Z.png
 //	events.tsv   start, end (UTC, as above), action: each input action (deskrig click, key, ..., and input's
 //	             lines) while recording, on the same clock as the frames
-//	info.json    pointsWide, pointsHigh, pixelsPerPoint
+//	info.json    dir (the folder, as the target sees it), pointsWide, pointsHigh, pixelsPerPoint
 //	done         written when the recording has stopped and every frame is in; holds the count
 //
 // On a VM the folder is in the VM's data folder, shared with this Mac, so the files appear
