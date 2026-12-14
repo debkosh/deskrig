@@ -11,7 +11,6 @@ import (
 	"strconv"
 	"strings"
 	"sync/atomic"
-	"time"
 
 	"github.com/godbus/dbus/v5"
 )
@@ -142,17 +141,4 @@ func installGnomeExtension() (changed bool, err error) {
 	}
 	output("gsettings", "set", "org.gnome.shell", "disable-user-extensions", "false")
 	return changed, nil
-}
-
-// Waits for a just-started GNOME Shell to load the extension.
-func (g *gnome) waitReady(limit time.Duration) error {
-	end := time.Now().Add(limit)
-	for {
-		g.obj = nil
-		err := g.check()
-		if err == nil || time.Now().After(end) {
-			return err
-		}
-		time.Sleep(time.Second)
-	}
 }
