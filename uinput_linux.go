@@ -421,12 +421,7 @@ func inputServe() {
 					mu.Unlock()
 					continue
 				default:
-					var args []string
-					if verb == "type" || verb == "key" {
-						args = []string{rest}
-					} else {
-						args = strings.Fields(rest)
-					}
+					args := actionArgs(verb, rest)
 					if pointerDev == nil {
 						answer = "error: no hello"
 					} else if err := act(verb, args); err != nil {

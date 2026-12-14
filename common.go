@@ -197,6 +197,15 @@ func act(verb string, args []string) error {
 	return nil
 }
 
+// The arguments in a line of `input`, after its verb: type and key take the rest of the line
+// as it is, every other action takes it as words.
+func actionArgs(verb, rest string) []string {
+	if verb == "type" || verb == "key" {
+		return []string{rest}
+	}
+	return strings.Fields(rest)
+}
+
 //go:embed skills/deskrig/SKILL.md
 var skillText string
 

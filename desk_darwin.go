@@ -429,12 +429,7 @@ func inputLoop() {
 		if verb == "" {
 			continue
 		}
-		var args []string
-		if verb == "type" || verb == "key" {
-			args = []string{rest}
-		} else {
-			args = strings.Fields(rest)
-		}
+		args := actionArgs(verb, rest)
 		start := time.Now()
 		if err := act(verb, args); err != nil {
 			fmt.Println("error:", err)
