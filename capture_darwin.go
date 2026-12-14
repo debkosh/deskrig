@@ -58,9 +58,9 @@ func capture(req captureRequest) (captureAnswer, []byte) {
 	for attempt := 0; ; attempt++ {
 		conn, err := net.Dial("unix", captureSocket)
 		if err == nil {
-			a, data, err := exchange(conn, captureRequest{Op: "hello"})
-			if err == nil && a.Version == version {
-				a, data, err = exchange(conn, req)
+			hello, _, err := exchange(conn, captureRequest{Op: "hello"})
+			if err == nil && hello.Version == version {
+				a, data, err := exchange(conn, req)
 				conn.Close()
 				if err != nil {
 					fail(1, "the capture server: %v", err)
