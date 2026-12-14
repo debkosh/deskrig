@@ -38,7 +38,7 @@ You need `on console: true`, `screen locked: false`, and the permissions `true`.
 ## Commands, on any target
 
     deskrig windows                   # app, pid, x, y, w, h, title, front to back
-    deskrig shot out.png "App Name"   # that app's largest window, even if covered
+    deskrig shot out.png "App Name"   # that app's front window, even if covered
     deskrig shot out.png              # the whole screen
     deskrig raise "App Name"          # before any input; also un-minimises, and fetches from another Space
     deskrig click 100 200             # also dblclick, move, down, up
