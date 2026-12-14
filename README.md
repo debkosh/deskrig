@@ -73,7 +73,7 @@ and you can edit it by hand:
 ```
 
 `vm` is the VM's name in Tart (the target's name if left out); `tartHome` is Tart's
-`TART_HOME` (deskrig's own, `~/.deskrig/tart`, if left out).
+`TART_HOME` (if left out: `TART_HOME` from the environment, else deskrig's own, `~/.deskrig/tart`).
 
 ## Commands, on every target
 

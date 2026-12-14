@@ -26,7 +26,7 @@ import (
 type Target struct {
 	Kind     string `json:"kind"`               // local, tart
 	VM       string `json:"vm,omitempty"`       // tart: the VM's name in Tart; the target's name if empty
-	TartHome string `json:"tartHome,omitempty"` // tart: Tart's TART_HOME; deskrig's own if empty
+	TartHome string `json:"tartHome,omitempty"` // tart: Tart's TART_HOME; if empty the environment's, else deskrig's own
 
 	Name string `json:"-"`
 }
