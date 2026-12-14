@@ -135,9 +135,6 @@ func (t Target) guestOS() string {
 	return info.OS
 }
 
-// A Linux guest sees the Mac's shared folders where deskrig mounts them.
-const linuxShare = "/mnt/shared/"
-
 func (t Target) state() vmState {
 	var s vmState
 	data, err := os.ReadFile(filepath.Join(t.dir(), "state.json"))

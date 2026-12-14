@@ -25,7 +25,7 @@ func init() { settle() }
 // From a VM's shared folder, deskrig runs a copy of itself at a fixed path in the user's home:
 // KWin grants shots by a program's path, and the shared copy's name changes with each version.
 func settle() {
-	if os.Geteuid() == 0 || !strings.HasPrefix(selfPath, "/mnt/shared/") {
+	if os.Geteuid() == 0 || !strings.HasPrefix(selfPath, linuxShare) {
 		return
 	}
 	home, _ := os.UserHomeDir()

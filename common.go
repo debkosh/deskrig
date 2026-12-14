@@ -22,6 +22,10 @@ const (
 	labelPrefix  = "io.github.sudiptadeb.deskrig"
 )
 
+// Where a Linux guest has the Mac's shared folders: the Mac's deskrig mounts them there, and
+// deskrig in the guest knows by this path that it was started from the share.
+const linuxShare = "/mnt/shared/"
+
 // The exit file is only this process's: a deskrig that a `run` command starts mustn't write it.
 var exitFile = func() string {
 	f := os.Getenv(exitFileKey)
