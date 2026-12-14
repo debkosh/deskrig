@@ -1,4 +1,5 @@
 build/
+/deskrig
 __pycache__/
 .keys/
 guest/deskrig-*
