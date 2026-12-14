@@ -29,8 +29,6 @@ import (
 	"time"
 )
 
-const framesFor = 7 * 24 * time.Hour
-
 func frameCount(file string) uint64 {
 	f, err := os.Open(file)
 	if err != nil {
