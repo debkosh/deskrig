@@ -21,6 +21,10 @@ import (
 
 var domain = fmt.Sprintf("gui/%d", os.Getuid())
 
+func init() {
+	relayGone = func() { stopJob(fmt.Sprintf("%s.%d", labelPrefix, relay)) }
+}
+
 func launchctl(args ...string) (string, int) { return output("/bin/launchctl", args...) }
 
 func xmlEscape(s string) string {
@@ -100,7 +104,7 @@ func relayToSession(args []string, limit time.Duration, stdin bool) {
 	out, errPath, code := work+"/out", work+"/err", work+"/exit"
 	os.WriteFile(out, nil, 0o600)
 	os.WriteFile(errPath, nil, 0o600)
-	env := map[string]string{inSessionKey: "1", exitFileKey: code}
+	env := map[string]string{inSessionKey: "1", exitFileKey: code, relayPidKey: strconv.Itoa(os.Getpid())}
 	if stdin {
 		pipe := work + "/in"
 		if err := syscall.Mkfifo(pipe, 0o600); err != nil {

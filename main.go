@@ -39,6 +39,7 @@ The same on every target:
   deskrig type <text>
   deskrig input                       one action per line on stdin, answered ok or error
   deskrig run -- <command...>         a command on the target, inside its desktop session
+                                      [--pid-file F] before -- writes the command's own pid to F
   deskrig install <app.dmg|URL>       the .app to /Applications on the target; on Linux a .flatpak or .flatpakref
   deskrig frames [app|pid]            keep the latest frame in a mapped file; prints its path
   deskrig record start [app]          record every frame with its time on screen, into a folder
@@ -128,7 +129,10 @@ func main() {
 			usage()
 		}
 		if verb == "run" {
-			if rest[0] == "--" {
+			if rest[0] == "--pid-file" && len(rest) > 1 {
+				runPidFile, rest = rest[1], rest[2:]
+			}
+			if len(rest) > 0 && rest[0] == "--" {
 				rest = rest[1:]
 			}
 			if len(rest) == 0 {

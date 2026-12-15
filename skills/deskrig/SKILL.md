@@ -90,8 +90,9 @@ once; the folder is under `~/.deskrig/vms/<name>/data/recordings/` here. The Pyt
   On local, ask first: they are the person's own.
 - `run` and `install` act on the target: on a VM, inside the VM. `install` on local replaces
   this Mac's own copy of the app; ask the person first.
-- On local, an app started from your shell may never put its window on screen. Start it with
-  `deskrig run -- open -a "App"`.
+- On local, an app started from your shell may never put its window on screen, and never
+  becomes the active app, so keys go elsewhere. Start it with `deskrig run -- open -a "App"`, or
+  `deskrig run --pid-file F -- /path/to/binary ...` to keep it as your child with its pid in F.
 - Local is a real person's desktop. Don't click outside the window under test, and don't
   upload a whole-screen shot anywhere.
 

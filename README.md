@@ -95,6 +95,16 @@ and you can edit it by hand:
     deskrig record stop                 # prints the folder and the frame count
     deskrig dismiss-notifications       # close banners that would sit over the app
 
+Keys go to the active app, which isn't always the window on top. On a Mac, an app started from
+an agent or ssh shell runs in the Background session: its window shows, but it never becomes the
+active app, even when clicked, and keys go to whatever app the person used last. Start an app you
+will send keys to with `deskrig run`, which starts it in the desktop session, where it comes up
+active. To drive it as your own child, keep `deskrig run` in the foreground: its output and exit
+code are the app's, `--pid-file F` writes the app's own pid to F once it has started, and the app
+is stopped if deskrig is (even by SIGKILL).
+
+    deskrig run --pid-file app.pid -- ./MyApp --flag   # the app in the desktop session, its pid in app.pid
+
 Coordinates are the target's points from the top left of its main display. Input lands on
 whatever is on top, so `raise` first. If clicks seem lost on local, `windows --all` often shows
 an invisible system window over the app.

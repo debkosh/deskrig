@@ -24,7 +24,11 @@ func localDo(verb string, args []string) {
 		if verb != "run" && verb != "input" && verb != "request-permission" {
 			limit = time.Minute
 		}
-		relayToSession(append([]string{"--target", "local", verb}, args...), limit, verb == "input")
+		relayed := append([]string{"--target", "local", verb}, args...)
+		if verb == "run" && runPidFile != "" {
+			relayed = append([]string{"--target", "local", "run", "--pid-file", runPidFile, "--"}, args...)
+		}
+		relayToSession(relayed, limit, verb == "input")
 	}
 	openSessionStdin()
 	if verb != "run" && verb != "input" && verb != "capture-serve" && verb != "request-permission" {

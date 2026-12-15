@@ -19,6 +19,7 @@ const (
 	inSessionKey = "DESKRIG_IN_SESSION"
 	exitFileKey  = "DESKRIG_EXIT_FILE"
 	stdinKey     = "DESKRIG_STDIN"
+	relayPidKey  = "DESKRIG_RELAY_PID"
 	labelPrefix  = "io.github.sudiptadeb.deskrig"
 )
 
@@ -230,7 +231,17 @@ func runCommand(command []string) {
 	}
 	cmd := exec.Command(path, command[1:]...)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
-	err = cmd.Run()
+	if err = cmd.Start(); err != nil {
+		fail(127, "can't run %s: %v", command[0], err)
+	}
+	if runPidFile != "" {
+		os.WriteFile(runPidFile, []byte(strconv.Itoa(cmd.Process.Pid)+"\n"), 0o644)
+	}
+	watchRelay(cmd.Process)
+	err = cmd.Wait()
+	if relay > 1 && syscall.Kill(relay, 0) != nil && relayGone != nil {
+		relayGone()
+	}
 	if e, ok := err.(*exec.ExitError); ok {
 		if s, ok := e.Sys().(syscall.WaitStatus); ok && s.Signaled() {
 			finish(128 + int(s.Signal()))
@@ -240,4 +251,37 @@ func runCommand(command []string) {
 		fail(127, "can't run %s: %v", command[0], err)
 	}
 	finish(0)
+}
+
+// The caller's deskrig, for a job: read once, so that a command `run` starts doesn't inherit it.
+var relay = func() int {
+	pid, _ := strconv.Atoi(os.Getenv(relayPidKey))
+	os.Unsetenv(relayPidKey)
+	return pid
+}()
+
+// What a job does once its caller's deskrig is gone and the command has ended: on a Mac, take
+// its own job out of launchd, which nobody else will (the caller unloads it only when it ends
+// itself), so killed callers didn't leave loaded jobs behind.
+var relayGone func()
+
+// The file `run --pid-file` writes the command's own pid to, once it has started: from a shell
+// outside the desktop session, the pid of `deskrig run` is the relay's, not the command's.
+var runPidFile string
+
+// Inside a job, a command `run` started outlives the caller's deskrig unless something stops it:
+// Ctrl-C there stops the job, but a SIGKILL leaves the command running. So once the caller's
+// deskrig is gone, the command is asked to end, then made to.
+func watchRelay(p *os.Process) {
+	if relay <= 1 {
+		return
+	}
+	go func() {
+		for syscall.Kill(relay, 0) == nil {
+			time.Sleep(250 * time.Millisecond)
+		}
+		p.Signal(syscall.SIGTERM)
+		time.Sleep(5 * time.Second)
+		p.Kill()
+	}()
 }
