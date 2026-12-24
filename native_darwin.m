@@ -295,6 +295,10 @@ void dr_pointer(double *x, double *y) {
     *y = p.y;
 }
 
+bool dr_mouse_down(void) {
+    return CGEventSourceButtonState(kCGEventSourceStateCombinedSessionState, kCGMouseButtonLeft);
+}
+
 // The movement since the last event goes with it: the window server moves a dragged window by it.
 void dr_mouse(int type, double x, double y, int clicks, int dx, int dy) {
     CGEventRef e = CGEventCreateMouseEvent(NULL, (CGEventType)type, CGPointMake(x, y), kCGMouseButtonLeft);

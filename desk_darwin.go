@@ -277,7 +277,16 @@ func mouse(kind int, x, y float64, clicks int) {
 	pause(30 * time.Millisecond)
 }
 
-func moveTo(x, y float64) { mouse(mouseMoved, x, y, 1) }
+// With the button down a move is a drag, as it is from a real mouse: a window's edge or a
+// divider held by down follows dragged events alone. The button's state is macOS's, so a down
+// from another deskrig counts too.
+func moveTo(x, y float64) {
+	kind := mouseMoved
+	if C.dr_mouse_down() {
+		kind = mouseDragged
+	}
+	mouse(kind, x, y, 1)
+}
 
 func press(down bool) {
 	if down {

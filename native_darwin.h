@@ -38,6 +38,7 @@ int dr_app_pid(const char *name);
 int dr_dismiss_notifications(void);
 
 void dr_pointer(double *x, double *y);
+bool dr_mouse_down(void); // the left button, as macOS has it
 void dr_mouse(int type, double x, double y, int clicks, int dx, int dy);
 void dr_key(int code, uint64_t flags, bool down, int unicode);
 void dr_modifier(int code, uint64_t flags);
