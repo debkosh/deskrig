@@ -143,7 +143,7 @@ func relayToSession(args []string, limit time.Duration, stdin bool) {
 		os.Exit(130)
 	}()
 	start := time.Now()
-	var goneSince time.Time
+	var gone goneFor
 	for {
 		pump()
 		if text, err := os.ReadFile(code); err == nil {
@@ -155,14 +155,11 @@ func relayToSession(args []string, limit time.Duration, stdin bool) {
 			}
 		}
 		// A job that ended without writing its code crashed or was killed.
-		if state, _ := launchctl("print", domain+"/"+label); !strings.Contains(state, "state = running") {
-			if goneSince.IsZero() {
-				goneSince = time.Now()
-			} else if time.Since(goneSince) > time.Second {
-				pump()
-				cleanUp()
-				fail(1, "deskrig stopped in the desktop session without an exit code (it crashed)")
-			}
+		state, _ := launchctl("print", domain+"/"+label)
+		if gone.look(strings.Contains(state, "state = running"), time.Now()) > time.Second {
+			pump()
+			cleanUp()
+			fail(1, "deskrig stopped in the desktop session without an exit code (it crashed)")
 		}
 		if limit > 0 && time.Since(start) > limit {
 			pump()
@@ -171,6 +168,21 @@ func relayToSession(args []string, limit time.Duration, stdin bool) {
 		}
 		time.Sleep(30 * time.Millisecond)
 	}
+}
+
+// How long a job has been seen gone, without a break. A look that finds it running starts the
+// count again: launchctl may not show it for a moment, as it starts above all.
+type goneFor struct{ since time.Time }
+
+func (g *goneFor) look(running bool, now time.Time) time.Duration {
+	if running {
+		g.since = time.Time{}
+		return 0
+	}
+	if g.since.IsZero() {
+		g.since = now
+	}
+	return now.Sub(g.since)
 }
 
 // Starts a long-running job in the desktop session under this label, replacing one already
